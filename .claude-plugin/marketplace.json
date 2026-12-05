@@ -1,0 +1,15 @@
+{
+  "name": "ad-ops",
+  "description": "ad-ops: paid app-install advertising run by Claude, from account setup to reads.",
+  "owner": {
+    "name": "ra0x3",
+    "url": "https://github.com/ra0x3"
+  },
+  "plugins": [
+    {
+      "name": "ad-ops",
+      "source": "./",
+      "description": "Run paid app-install advertising end to end on Meta, TikTok, X, Apple Ads and AppsFlyer: account setup, keys, attribution, campaigns and reads."
+    }
+  ]
+}
