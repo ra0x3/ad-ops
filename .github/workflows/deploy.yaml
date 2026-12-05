@@ -1,0 +1,25 @@
+name: Deploy to Claude API
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Upload skill to the Claude API workspace
+    runs-on: ubuntu-latest
+    environment: ci
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Check for private data
+        run: ci/leak-check.sh
+
+      - name: Upload skill
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: ci/deploy-skill.sh
