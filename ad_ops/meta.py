@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
 """Read Meta (Facebook, Instagram and Threads) ad campaigns from the shell or from an agent.
 
 Read-only: account, campaigns, ad sets, ads and insights over the Marketing API.
-Run ``meta-ads.py --help`` for the commands.
+Run ``ad-ops meta --help`` for the commands.
 
 The token comes from FACEBOOK_MARKETING_API_TOKEN in the environment, falling back
 to ``.env`` and then ``.env.dev`` in the current directory. The ad account is discovered from the
@@ -326,11 +325,11 @@ def table(rows: list[dict[str, Any]], order: list[str] | None = None) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        prog="meta-ads.py",
+        prog="ad-ops meta",
         description="Read Meta ad campaigns. Nothing here changes an ad.",
-        epilog="examples:\n  meta-ads.py campaigns\n  meta-ads.py insights --level ad --days 7"
-               "\n  meta-ads.py insights --since 2026-10-08 --daily --json"
-               "\n  meta-ads.py insights --level ad --days 7 --by platform",
+        epilog="examples:\n  ad-ops meta campaigns\n  ad-ops meta insights --level ad --days 7"
+               "\n  ad-ops meta insights --since 2026-10-08 --daily --json"
+               "\n  ad-ops meta insights --level ad --days 7 --by platform",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--account", default="", help="ad account id, act_ prefix optional")

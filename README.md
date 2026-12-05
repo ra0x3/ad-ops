@@ -40,19 +40,39 @@ The browser work needs [Claude in Chrome](https://claude.com/chrome) with you si
 - You copy each secret into your own env file. The skill records variable names only.
 - Each read and each change goes to a dated log in your project.
 
+## The ad-ops command
+
+The skill holds knowledge only. Reports from the command line come from a small read-only tool in this repository, which you install one time. It uses the Python standard library and nothing else.
+
+```
+uv tool install git+https://github.com/ra0x3/ad-ops
+```
+
+or `pipx install git+https://github.com/ra0x3/ad-ops`.
+
+```
+ad-ops meta insights --level ad --days 7
+ad-ops tiktok report --level ad --days 7
+ad-ops x report --level ad --days 7
+ad-ops appstore downloads --since 2026-12-01
+```
+
+It reads your keys from the environment, then from `.env` and `.env.dev` in the folder where you run it. It cannot change an ad. The variable names are in `plugin/skills/ad-ops/references/setup.md`.
+
 ## What is in the box
 
 ```
-skills/ad-ops/
-  SKILL.md                 operating rules and the route to each file
-  references/setup.md      accounts, API access, keys, in order
-  references/appsflyer.md  SKAdNetwork, AppsFlyer, and proof that sends work
-  references/meta.md       Instagram, Facebook, Threads
-  references/tiktok.md
-  references/x.md
-  references/apple-ads.md
-  references/reads.md      how to read spend and installs
-  scripts/                 read-only report scripts, Python standard library only
+plugin/                      the Claude plugin: text only
+  skills/ad-ops/
+    SKILL.md                 operating rules and the route to each file
+    references/setup.md      accounts, API access, keys, in order
+    references/appsflyer.md  SKAdNetwork, AppsFlyer, and proof that sends work
+    references/meta.md       Instagram, Facebook, Threads
+    references/tiktok.md
+    references/x.md
+    references/apple-ads.md
+    references/reads.md      how to read spend and installs
+ad_ops/                      the ad-ops command
 ```
 
 ## Scope

@@ -1,6 +1,6 @@
 # TikTok
 
-Use the TikTok Marketing API (`business-api.tiktok.com/open_api/v1.3`) with the `Access-Token` header. Read with `scripts/tiktok-ads.py`.
+Use the TikTok Marketing API (`business-api.tiktok.com/open_api/v1.3`) with the `Access-Token` header. Read with `ad-ops tiktok`.
 
 ## Before a campaign can exist
 

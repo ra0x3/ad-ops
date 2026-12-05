@@ -2,7 +2,7 @@
 name: ad-ops
 description: Run paid app-install advertising end to end for a mobile app on Meta (Instagram, Facebook, Threads), TikTok, X, Apple Ads and AppsFlyer. Use this skill whenever the user wants to create an ad or developer account, get API keys or permissions, connect install attribution (SKAdNetwork, an MMP, an ads SDK), build, edit, pause or turn on a campaign, fix a rejected or non-delivering ad, or read spend, clicks and installs. Use it also when the user says "ads", "campaign", "ad set", "Ads Manager", "Events Manager", "install ads", "user acquisition", "UA", "CPI" or asks why a network shows zero installs, even if they do not name a platform.
 license: MIT
-compatibility: Needs a shell with python3 and openssl for the bundled report scripts. Account setup and dashboard work need a browser tool such as Claude in Chrome, with the user signed in.
+compatibility: Account setup and dashboard work need a browser tool such as Claude in Chrome, with the user signed in. Reports from the command line need the separate ad-ops command (Python 3.10 or later, and openssl).
 ---
 
 # Ad ops
@@ -62,9 +62,10 @@ Say the risk before the action, not after the block.
 ## Tools
 
 - **API first.** When the keys exist, use the platform API. It is exact and it reads back.
-- **Bundled scripts** (read-only, in `scripts/`, run from the project folder so they find `.env`):
-  - `meta-ads.py`, `tiktok-ads.py`, `x-ads.py`: account, campaigns, ad sets, ads and reports. Each has `--help` and `--json`.
-  - `appstore.py downloads --since YYYY-MM-DD`: Apple's first-time downloads per day and the app each store page was opened from.
+- **The `ad-ops` command** (read-only reports). It is a separate tool that the user installs one time. It is not part of this skill. Check with `ad-ops --version`. If the command is absent, give the user the install steps at https://github.com/ra0x3/ad-ops#the-ad-ops-command and continue with the platform API or the browser.
+  - `ad-ops meta`, `ad-ops tiktok`, `ad-ops x`: account, campaigns, ad sets, ads and reports. Each has `--help` and `--json`.
+  - `ad-ops appstore downloads --since YYYY-MM-DD`: Apple's first-time downloads for each day and the app that opened each store page.
+  - Run it from the project folder. The user's keys stay in the user's own env file, and the command reads them there.
 - **Browser** for account creation, Events Manager pages, the AppsFlyer dashboard, billing pages, appeals and support tickets.
 - **Writes** go through the platform API with a short one-time script. Keep the request and the response in the log.
 

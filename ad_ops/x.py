@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
 """Read X ad campaigns from the shell or from an agent.
 
 Read-only: account, billing, campaigns, ad groups (X calls them line items), ads (promoted
-posts) and reports over the X Ads API. Run ``x-ads.py --help`` for the commands.
+posts) and reports over the X Ads API. Run ``ad-ops x --help`` for the commands.
 
 Requests are signed with OAuth 1.0a from X_ADS_CONSUMER_KEY, X_ADS_CONSUMER_SECRET,
 X_ADS_ACCESS_TOKEN and X_ADS_ACCESS_TOKEN_SECRET in the environment, falling back to
@@ -354,10 +353,10 @@ def table(rows: list[dict[str, Any]], order: list[str] | None = None) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        prog="x-ads.py",
+        prog="ad-ops x",
         description="Read X ad campaigns. Nothing here changes an ad.",
-        epilog="examples:\n  x-ads.py billing\n  x-ads.py report --level ad --days 7"
-               "\n  x-ads.py report --since 2026-11-20 --daily --json",
+        epilog="examples:\n  ad-ops x billing\n  ad-ops x report --level ad --days 7"
+               "\n  ad-ops x report --since 2026-11-20 --daily --json",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--account", default="", help="ad account id")

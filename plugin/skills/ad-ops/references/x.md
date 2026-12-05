@@ -1,6 +1,6 @@
 # X
 
-Use the X Ads API with OAuth 1.0a signing. Read with `scripts/x-ads.py` (`billing` shows the funding source).
+Use the X Ads API with OAuth 1.0a signing. Read with `ad-ops x` (`billing` shows the funding source).
 
 ## Vocabulary
 

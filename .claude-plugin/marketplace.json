@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "ad-ops",
-      "source": "./",
+      "source": "./plugin",
       "description": "Run paid app-install advertising end to end on Meta, TikTok, X, Apple Ads and AppsFlyer: account setup, keys, attribution, campaigns and reads."
     }
   ]

@@ -21,7 +21,7 @@ jobs:
         id: meta
         run: |
           set -euo pipefail
-          version=$(jq -r .version .claude-plugin/plugin.json)
+          version=$(jq -r .version plugin/.claude-plugin/plugin.json)
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "tag=ad-ops--v${version}" >> "$GITHUB_OUTPUT"
 
@@ -29,35 +29,43 @@ jobs:
         run: |
           set -euo pipefail
           if git rev-parse -q --verify "refs/tags/${{ steps.meta.outputs.tag }}" >/dev/null; then
-            echo "Tag ${{ steps.meta.outputs.tag }} exists. Increase version in .claude-plugin/plugin.json."
+            echo "Tag ${{ steps.meta.outputs.tag }} exists. Increase the version in plugin/.claude-plugin/plugin.json and ad_ops/__init__.py."
             exit 1
           fi
 
       - name: Check for private data
         run: ci/leak-check.sh
 
-      - name: Compile scripts
-        run: python3 -m py_compile skills/ad-ops/scripts/*.py
+      - name: Check the command
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet .
+          test "$(ad-ops --version)" = "${{ steps.meta.outputs.version }}"
+          ad-ops meta --help >/dev/null
+          ad-ops tiktok --help >/dev/null
+          ad-ops x --help >/dev/null
+          ad-ops appstore --help >/dev/null
+          rm -rf build ./*.egg-info
 
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code
 
       - name: Validate plugin
-        run: claude plugin validate --strict --profile directory .
+        run: claude plugin validate --strict --profile directory plugin
 
       - name: Build skill zip
         run: |
           set -euo pipefail
           mkdir -p dist
-          cd skills
-          zip -r "../dist/ad-ops-${{ steps.meta.outputs.version }}.zip" ad-ops -x '*/__pycache__/*'
+          cd plugin/skills
+          zip -r "../../dist/ad-ops-${{ steps.meta.outputs.version }}.zip" ad-ops -x '*/__pycache__/*'
 
       - name: Tag
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          claude plugin tag --push -m "ad-ops %s" .
+          claude plugin tag --push -m "ad-ops %s" plugin
 
       - name: Publish release
         env:

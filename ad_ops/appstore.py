@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Read an app's App Store first-time downloads from App Store Connect.
 
 Read-only. Daily first-time downloads, split by Apple's source type, come from the
@@ -210,7 +209,7 @@ def downloads(since: dt.date, until: dt.date) -> list[dict[str, Any]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        prog="appstore.py",
+        prog="ad-ops appstore",
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

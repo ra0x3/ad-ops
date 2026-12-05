@@ -104,11 +104,11 @@ This key gives Apple's own install counts, which are the ground truth for each r
 
 1. App Store Connect, Users and Access, Integrations, App Store Connect API. Create a key with a sales or reports role. Record the key id and the issuer id. The `.p8` file downloads one time.
 2. Create one ONGOING analytics report request for the app (`POST /v1/analyticsReportRequests`). Reports start to appear a day or two later.
-3. `scripts/appstore.py downloads --since <date>` reads "App Downloads Standard" and "App Downloads Detailed".
+3. `ad-ops appstore downloads --since <date>` reads "App Downloads Standard" and "App Downloads Detailed".
 
 ## 8. Env variable names
 
-The bundled scripts read these from the environment, then from `.env` and `.env.dev` in the current folder.
+The `ad-ops` command reads these from the environment, then from `.env` and `.env.dev` in the current folder.
 
 | Platform | Variables |
 |---|---|
@@ -125,6 +125,6 @@ Keep private keys outside the repository. Confirm that git ignores each env file
 
 For each platform, setup is complete when all three are true:
 
-1. A read-only API call returns the account (`<script> account`).
+1. A read-only API call returns the account (`ad-ops <tool> account`).
 2. One real install from a release or TestFlight build shows on the platform as received.
 3. `accounts.md` holds the identifiers and the variable names, and the log has the dated proof.

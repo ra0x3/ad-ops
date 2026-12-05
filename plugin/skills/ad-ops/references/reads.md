@@ -5,7 +5,7 @@
 | Source | Knows | Does not know |
 |---|---|---|
 | Network API (Meta, TikTok, X) | Spend, views, clicks, watch time. Installs only from SKAN, late and short. | The true install total. |
-| Apple downloads (`scripts/appstore.py`) | True first-time downloads for each UTC day. The app that opened the store page. | Which campaign or ad. Rows under 5 are hidden. |
+| Apple downloads (`ad-ops appstore`) | True first-time downloads for each UTC day. The app that opened the store page. | Which campaign or ad. Rows under 5 are hidden. |
 | Apple Ads API | Taps, installs and search terms for search ads. | Other networks. |
 | MMP (AppsFlyer) | Installs that it attributed, SKAN postbacks that it decoded. | Device matches for users with no tracking consent. |
 
@@ -14,23 +14,23 @@ No source is the full picture. Show them side by side. Do not subtract one from 
 ## Run the reads
 
 ```
-python3 <skill>/scripts/meta-ads.py insights --level ad --days 7 --json
-python3 <skill>/scripts/tiktok-ads.py report --level ad --days 7 --json
-python3 <skill>/scripts/x-ads.py report --level ad --days 7 --json
-python3 <skill>/scripts/appstore.py downloads --since YYYY-MM-DD --json
+ad-ops meta insights --level ad --days 7 --json
+ad-ops tiktok report --level ad --days 7 --json
+ad-ops x report --level ad --days 7 --json
+ad-ops appstore downloads --since YYYY-MM-DD --json
 ```
 
-Run each from the project folder. Each script reads its keys from the environment, then from `.env` and `.env.dev` in that folder. If the keys are in a different file, load that file into the environment first. `accounts.md` says where each key is.
+Run each from the project folder. The command reads its keys from the environment, then from `.env` and `.env.dev` in that folder. The command is a separate install (see `SKILL.md`, Tools). If the keys are in a different file, load that file into the environment first. `accounts.md` says where each key is.
 
 **Choose the days.**
 
 - `--days 7` includes today, which is a partial day. For a comparison with Apple, pass `--since` and `--until` with full days.
 - Apple's data is one to two days late. If the newest day is absent, say so. Do not report it as zero.
-- Each network reports in its ad account's time zone (`<script> account` shows it). Apple reports in UTC. Say which days you compare.
+- Each network reports in its ad account's time zone (`ad-ops <tool> account` shows it). Apple reports in UTC. Say which days you compare.
 
 **Find what you need.**
 
-- A campaign's start date and status: `<script> campaigns`. You need the start date for the five-day rule.
+- A campaign's start date and status: `ad-ops <tool> campaigns`. You need the start date for the five-day rule.
 - People reached on Meta: `insights --level account`. Reach for separate ads cannot be added, because one person can see two ads.
 - Meta installs for an install campaign: add `--ad-setting`. The default counts a 1-day click window, which credits zero for SKAN installs.
 - An empty list from a report means no delivery in those days. It is not an error.
@@ -38,7 +38,7 @@ Run each from the project folder. Each script reads its keys from the environmen
 
 **What a network's install number is.** The network gets Apple's SKAN install postback because it is the ad network that showed the ad. This is true even when a different SDK owns the conversion values. The number is real, late, and lower than the true count.
 
-**The App Store script** needs `APPLE_APP_ID` (the numeric App Store id) and the three `APPLE_ASC_*` keys. Its metrics for each day:
+**`ad-ops appstore`** needs `APPLE_APP_ID` (the numeric App Store id) and the three `APPLE_ASC_*` keys. Its metrics for each day:
 
 | Metric | Meaning |
 |---|---|

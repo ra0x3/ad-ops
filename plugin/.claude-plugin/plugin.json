@@ -1,10 +1,23 @@
 {
   "name": "ad-ops",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run paid app-install advertising end to end on Meta, TikTok, X, Apple Ads and AppsFlyer: account setup, keys, attribution, campaigns and reads.",
-  "author": { "name": "ra0x3", "url": "https://github.com/ra0x3" },
+  "author": {
+    "name": "ra0x3",
+    "url": "https://github.com/ra0x3"
+  },
   "homepage": "https://github.com/ra0x3/ad-ops",
   "repository": "https://github.com/ra0x3/ad-ops",
   "license": "MIT",
-  "keywords": ["ads", "user-acquisition", "app-install", "meta-ads", "tiktok-ads", "x-ads", "apple-ads", "appsflyer", "skadnetwork"]
+  "keywords": [
+    "ads",
+    "user-acquisition",
+    "app-install",
+    "meta-ads",
+    "tiktok-ads",
+    "x-ads",
+    "apple-ads",
+    "appsflyer",
+    "skadnetwork"
+  ]
 }

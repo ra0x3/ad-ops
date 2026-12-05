@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ad-ops"
+description = "Read-only ad and App Store reports for the ad-ops Claude skill."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/ra0x3/ad-ops"
+
+[project.scripts]
+ad-ops = "ad_ops.cli:main"
+
+[tool.setuptools]
+packages = ["ad_ops"]
+
+[tool.setuptools.dynamic]
+version = { attr = "ad_ops.__version__" }

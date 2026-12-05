@@ -1,6 +1,6 @@
 # Meta: Instagram, Facebook and Threads
 
-Build campaigns, ad sets, video uploads, creatives and ads through the Marketing API from start to end. Do not hand the work back to the user for Ads Manager. Read with `scripts/meta-ads.py` (`--by platform` splits Instagram from Threads, `--by placement` splits feed, reels and stories).
+Build campaigns, ad sets, video uploads, creatives and ads through the Marketing API from start to end. Do not hand the work back to the user for Ads Manager. Read with `ad-ops meta` (`--by platform` splits Instagram from Threads, `--by placement` splits feed, reels and stories).
 
 ## Choices to put to the user
 

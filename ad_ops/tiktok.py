@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
 """Read TikTok ad campaigns from the shell or from an agent.
 
 Read-only: account, promoted apps, identities, campaigns, ad groups, ads and reports
-over the TikTok Marketing API. Run ``tiktok-ads.py --help`` for the commands.
+over the TikTok Marketing API. Run ``ad-ops tiktok --help`` for the commands.
 
 The token comes from TIKTOK_ADS_ACCESS_TOKEN in the environment, falling back to
 ``.env.dev`` and then ``.env`` in the current directory. The ad account is discovered from the token
@@ -315,10 +314,10 @@ def table(rows: list[dict[str, Any]], order: list[str] | None = None) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        prog="tiktok-ads.py",
+        prog="ad-ops tiktok",
         description="Read TikTok ad campaigns. Nothing here changes an ad.",
-        epilog="examples:\n  tiktok-ads.py apps\n  tiktok-ads.py report --level ad --days 7"
-               "\n  tiktok-ads.py report --since 2026-11-20 --daily --json",
+        epilog="examples:\n  ad-ops tiktok apps\n  ad-ops tiktok report --level ad --days 7"
+               "\n  ad-ops tiktok report --since 2026-11-20 --daily --json",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--account", default="", help="advertiser id")

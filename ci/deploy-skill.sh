@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "$0")/../skills"
+cd "$(dirname "$0")/../plugin/skills"
 
 NAME="ad-ops"
 API="https://api.anthropic.com/v1/skills"
