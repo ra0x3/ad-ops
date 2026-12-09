@@ -120,16 +120,30 @@ def token() -> str:
     return _token[0]
 
 
+def reason(err: urllib.error.HTTPError) -> str:
+    """Apple's error code and detail, so a failure tells which 403 or 401 it is."""
+    try:
+        first = (json.loads(err.read()).get("errors") or [{}])[0]
+    except (ValueError, OSError, AttributeError):
+        return ""
+    return ": ".join(str(part) for part in (first.get("code"), first.get("detail")) if part)
+
+
 def fetch(url: str, signed: bool = True) -> bytes:
-    """GET with retries on rate limits and server errors. GETs are safe to repeat."""
+    """GET with retries on rate limits, server errors and 403. GETs are safe to repeat.
+
+    Apple sometimes refuses one analytics read with a 403 and accepts the same read a
+    moment later, so a 403 gets the same retries. A 403 that stays still fails.
+    """
     for attempt in range(RETRIES + 1):
         headers = {"Authorization": f"Bearer {token()}"} if signed else {}
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=TIMEOUT) as response:
                 return response.read()
         except urllib.error.HTTPError as err:
-            if err.code not in {429, 500, 502, 503, 504} or attempt == RETRIES:
-                raise AppStoreError(f"{err.code} for {url.split('?')[0]}") from None
+            if err.code not in {403, 429, 500, 502, 503, 504} or attempt == RETRIES:
+                why = reason(err)
+                raise AppStoreError(f"{err.code}{f' {why}' if why else ''} for {url.split('?')[0]}") from None
         except (urllib.error.URLError, TimeoutError, ConnectionError) as err:
             if attempt == RETRIES:
                 raise AppStoreError(f"network error: {getattr(err, 'reason', err)}") from None
